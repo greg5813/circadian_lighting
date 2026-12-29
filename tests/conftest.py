@@ -4,6 +4,9 @@ import datetime
 from datetime import timedelta, timezone
 from unittest.mock import MagicMock, patch
 
+# Home Assistant replaces voluptuous with probatio when it is imported. It must
+# load before any test imports voluptuous, or the tests expect another Invalid class.
+import homeassistant  # noqa: F401  # pylint: disable=unused-import
 import pytest
 
 
