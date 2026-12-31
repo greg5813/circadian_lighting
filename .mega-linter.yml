@@ -18,6 +18,17 @@ APPLY_FIXES: none
 # - COPYPASTE # Uncomment to disable checks of excessive copy-pastes
 # - SPELL # Uncomment to disable checks of spelling mistakes
 
+# ci/check runs these, at the versions of requirements_lint.txt. Ruff also does
+# the work of black and isort.
+DISABLE_LINTERS:
+  - ACTION_ACTIONLINT
+  - BASH_SHELLCHECK
+  - BASH_SHFMT
+  - PYTHON_BLACK
+  - PYTHON_ISORT
+  - PYTHON_RUFF
+  - PYTHON_RUFF_FORMAT
+
 SHOW_ELAPSED_TIME: true
 
 # Bandit: skip B101 (assert_used) — standard pytest practice

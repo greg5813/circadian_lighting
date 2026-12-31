@@ -1,6 +1,23 @@
 #!/usr/bin/env bash
-# The tests, as CI runs them. The refuse-unchecked hook runs this before a push.
+# The linters and the tests, as CI runs them. The refuse-unchecked hook runs this before a push.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-exec uv run --no-project --isolated --python 3.14 \
-	--with-requirements requirements_test.txt pytest
+
+lint() {
+	uv run --quiet --no-project --isolated --with-requirements requirements_lint.txt "$@"
+}
+# By extension or first line. Not the *.md files: their code blocks can hold one.
+shell_scripts() {
+	{ git ls-files '*.sh' && git grep -lIE '^#!.*[/ ](ba)?sh$' -- ':!*.md'; } | sort -u
+}
+
+failed=0
+lint ruff check --no-cache . || failed=1
+lint ruff format --no-cache --diff . || failed=1
+shell_scripts | lint xargs shellcheck || failed=1
+shell_scripts | lint xargs shfmt -d || failed=1
+lint actionlint || failed=1
+lint zizmor --offline --quiet .github || failed=1
+uv run --no-project --isolated --python 3.14 \
+	--with-requirements requirements_test.txt pytest || failed=1
+exit "$failed"

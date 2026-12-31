@@ -28,6 +28,7 @@
     "hass",
     "hassfest",
     "homeassistant",
+    "isort",
     "megalinter",
     "midlatitude",
     "mypy",
@@ -38,12 +39,15 @@
     "pylintrc",
     "pyrightconfig",
     "pytest",
+    "shellcheck",
+    "shfmt",
     "sonarcloud",
     "sonarqube",
     "stdlib",
     "unreviewed",
     "venv",
-    "yday"
+    "yday",
+    "zizmor"
   ],
   "version": "0.2"
 }
