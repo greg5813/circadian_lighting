@@ -3,8 +3,8 @@
 # See all available variables at https://megalinter.io/latest/config-file/ and in
 # linters documentation
 
-# all, none, or list of linter keys
-APPLY_FIXES: all
+# Fixes are made locally: a commit by MegaLinter would be unsigned and unreviewed
+APPLY_FIXES: none
 
 # If you use ENABLE variable, all other languages/formats/tooling-formats will
 # be disabled by default

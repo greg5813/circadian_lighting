@@ -23,6 +23,7 @@
     "clcts",
     "colortemp",
     "conftest",
+    "cooldown",
     "eqtime",
     "hass",
     "hassfest",
@@ -39,8 +40,8 @@
     "pytest",
     "sonarcloud",
     "sonarqube",
-    "stefanzweifel",
     "stdlib",
+    "unreviewed",
     "venv",
     "yday"
   ],
