@@ -1,5 +1,6 @@
 """Platform for sensor integration."""
 
+import os
 from homeassistant.const import PERCENTAGE
 from homeassistant.helpers.dispatcher import dispatcher_connect
 from homeassistant.helpers.entity import Entity
