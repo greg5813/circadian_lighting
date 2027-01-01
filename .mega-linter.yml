@@ -22,6 +22,7 @@ APPLY_FIXES: none
 # the work of black and isort.
 DISABLE_LINTERS:
   - ACTION_ACTIONLINT
+  - ACTION_ZIZMOR
   - BASH_SHELLCHECK
   - BASH_SHFMT
   - PYTHON_BLACK
@@ -50,6 +51,10 @@ PYTHON_MYPY_ARGUMENTS:
 SPELL_LYCHEE_ARGUMENTS:
   - --accept
   - "200,429"
+
+# osv-scanner: warn only. It reports Home Assistant's own dependencies, resolved
+# from requirements_test.txt, and most of them have no fixed version
+REPOSITORY_OSV_SCANNER_DISABLE_ERRORS: true
 
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
 # DISABLE_ERRORS: true

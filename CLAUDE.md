@@ -21,7 +21,7 @@ Coverage reports are generated automatically (terminal + `coverage.xml`). Branch
 
 **Linting**: `ci/check` runs `ruff`, `shellcheck`, `shfmt`, `actionlint` and `zizmor`, pinned in `requirements_lint.txt`. MegaLinter runs the other linters in CI and only reports. To run it locally (auto-fixes and updated-sources reporter are disabled because `git diff` crashes with SIGBUS inside Docker Desktop macOS volume mounts):
 ```bash
-rm -rf megalinter-reports/ && docker run --rm -v "$(pwd):/tmp/lint" -e APPLY_FIXES=none -e UPDATED_SOURCES_REPORTER=false oxsecurity/megalinter:v9
+rm -rf megalinter-reports/ && docker run --rm -v "$(pwd):/tmp/lint" -e APPLY_FIXES=none -e UPDATED_SOURCES_REPORTER=false ghcr.io/oxsecurity/megalinter:v10
 ```
 
 **CI validation workflows** (all run in GitHub Actions):
