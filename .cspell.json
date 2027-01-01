@@ -23,10 +23,12 @@
     "clcts",
     "colortemp",
     "conftest",
+    "cooldown",
     "eqtime",
     "hass",
     "hassfest",
     "homeassistant",
+    "isort",
     "megalinter",
     "midlatitude",
     "mypy",
@@ -37,12 +39,15 @@
     "pylintrc",
     "pyrightconfig",
     "pytest",
+    "shellcheck",
+    "shfmt",
     "sonarcloud",
     "sonarqube",
-    "stefanzweifel",
     "stdlib",
+    "unreviewed",
     "venv",
-    "yday"
+    "yday",
+    "zizmor"
   ],
   "version": "0.2"
 }

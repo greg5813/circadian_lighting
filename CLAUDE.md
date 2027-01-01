@@ -15,20 +15,20 @@ pytest                                        # run all tests
 pytest tests/test_daily_profile.py -s         # run daily profile tests (prints 24h sensor tables)
 pytest -k "spring_equinox" -s                 # run a single date scenario
 ```
-`ci/check` runs the whole suite as CI does. It needs `uv`, which fetches Python and the dependencies.
+`ci/check` runs the fast linters and the whole suite as CI does. It needs `uv`, which fetches Python, the linters and the dependencies.
 
 Coverage reports are generated automatically (terminal + `coverage.xml`). Branch coverage is enabled. Tests live in `tests/` and mock `dt.now()` and HA dispatcher/platform internals via fixtures in `tests/conftest.py`.
 
-**Linting** is handled by MegaLinter in CI. To run locally (auto-fixes and updated-sources reporter are disabled because `git diff` crashes with SIGBUS inside Docker Desktop macOS volume mounts):
+**Linting**: `ci/check` runs `ruff`, `shellcheck`, `shfmt`, `actionlint` and `zizmor`, pinned in `requirements_lint.txt`. MegaLinter runs the other linters in CI and only reports. To run it locally (auto-fixes and updated-sources reporter are disabled because `git diff` crashes with SIGBUS inside Docker Desktop macOS volume mounts):
 ```bash
 rm -rf megalinter-reports/ && docker run --rm -v "$(pwd):/tmp/lint" -e APPLY_FIXES=none -e UPDATED_SOURCES_REPORTER=false oxsecurity/megalinter:v9
 ```
 
 **CI validation workflows** (all run in GitHub Actions):
-- Tests (`check.yml`) — runs `ci/check`
+- Linters and tests (`check.yml`) — runs `ci/check`
 - HACS validation (`hacs.yml`)
 - Hassfest validation (`hassfest.yml`)
-- MegaLinter (`mega-linter.yml`) — auto-fixes and commits on PRs
+- MegaLinter (`mega-linter.yml`)
 - SonarCloud static analysis (`sonarcloud.yml`) — reads `coverage.xml` for coverage metrics
 
 ## Architecture

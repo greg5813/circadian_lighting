@@ -2,6 +2,8 @@
 
 from unittest.mock import MagicMock
 
+from homeassistant.const import PERCENTAGE
+
 from custom_components.circadian_lighting import (
     CIRCADIAN_LIGHTING_UPDATE_TOPIC,
     DATA_CIRCADIAN_LIGHTING,
@@ -12,7 +14,6 @@ from custom_components.circadian_lighting.sensor import (
     CircadianLightColorTemperatureSensor,
     setup_platform,
 )
-from homeassistant.const import PERCENTAGE
 
 
 def _make_cl_mock():

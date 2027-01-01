@@ -5,6 +5,7 @@ from math import degrees, isclose, pi
 
 import pytest
 import voluptuous as vol
+
 from custom_components.circadian_lighting import (
     CIRCADIAN_LIGHTING_PLATFORMS,
     CIRCADIAN_LIGHTING_UPDATE_TOPIC,

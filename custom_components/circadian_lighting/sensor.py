@@ -1,13 +1,14 @@
 """Platform for sensor integration."""
 
+from homeassistant.const import PERCENTAGE
+from homeassistant.helpers.dispatcher import dispatcher_connect
+from homeassistant.helpers.entity import Entity
+
 from custom_components.circadian_lighting import (
     CIRCADIAN_LIGHTING_UPDATE_TOPIC,
     DATA_CIRCADIAN_LIGHTING,
     DOMAIN,
 )
-from homeassistant.const import PERCENTAGE
-from homeassistant.helpers.dispatcher import dispatcher_connect
-from homeassistant.helpers.entity import Entity
 
 
 def setup_platform(hass, config, add_entities, discovery_info=None):

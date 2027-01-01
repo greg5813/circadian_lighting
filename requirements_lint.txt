@@ -1,0 +1,5 @@
+actionlint-py==1.7.12.25
+ruff==0.17.8
+shellcheck-py==0.12.0.1
+shfmt-py==4.3.0
+zizmor==1.34.0

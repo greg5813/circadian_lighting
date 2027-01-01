@@ -38,10 +38,11 @@ def test_sensor_values_full_day(label, year, month, day, utc_offset):
     tz = timezone(timedelta(hours=utc_offset))
     hass = MagicMock()
 
-    with patch("custom_components.circadian_lighting.dt") as mock_dt, patch(
-        "custom_components.circadian_lighting.dispatcher_send"
-    ), patch("custom_components.circadian_lighting.sensor.dispatcher_connect"):
-
+    with (
+        patch("custom_components.circadian_lighting.dt") as mock_dt,
+        patch("custom_components.circadian_lighting.dispatcher_send"),
+        patch("custom_components.circadian_lighting.sensor.dispatcher_connect"),
+    ):
         # Bootstrap at midnight
         mock_dt.now.return_value = datetime.datetime(
             year, month, day, 0, 0, 0, tzinfo=tz
@@ -89,9 +90,9 @@ def test_sensor_values_full_day(label, year, month, day, utc_offset):
         print()
 
         # Sanity checks across the whole day
-        assert (
-            min(color_temps) >= 2000
-        ), "Color temp should never drop below min_colortemp"
+        assert min(color_temps) >= 2000, (
+            "Color temp should never drop below min_colortemp"
+        )
         assert max(color_temps) <= 5500, "Color temp should never exceed max_colortemp"
         assert min(brightnesses) >= 50, "Brightness should never drop below 50%"
         assert max(brightnesses) <= 100, "Brightness should never exceed 100%"
